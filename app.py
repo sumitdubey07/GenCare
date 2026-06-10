@@ -89,13 +89,13 @@ def predict(age, gender, bmi, bp, glucose, cholesterol,
 
     # ── Recovery result ──────────────────────────────────────────────────────
     if recovery_score >= 75:
-        rec_label = "🟢 Excellent"
+        rec_label = "🟢Excellent"
     elif recovery_score >= 55:
-        rec_label = "🟡 Moderate"
+        rec_label = "Moderate"
     elif recovery_score >= 35:
-        rec_label = "🟠 Guarded"
+        rec_label = "Guarded"
     else:
-        rec_label = "🔴 Poor"
+        rec_label = "🔴Poor"
 
     recovery_text = (
         f"**Predicted Recovery Score: {recovery_score:.1f} / 100**\n\n"
@@ -106,7 +106,7 @@ def predict(age, gender, bmi, bp, glucose, cholesterol,
     )
 
     # ── Risk result ──────────────────────────────────────────────────────────
-    risk_label  = "🔴 HIGH RISK" if risk_flag else "🟢 LOW RISK"
+    risk_label  = "HIGH RISK" if risk_flag else "LOW RISK"
     risk_text = (
         f"**Risk Classification: {risk_label}**\n\n"
         f"High-Risk Probability: **{risk_prob * 100:.1f}%**\n\n"
@@ -121,19 +121,19 @@ def predict(age, gender, bmi, bp, glucose, cholesterol,
     # ── Clinical notes ───────────────────────────────────────────────────────
     notes = []
     if bp > 140:
-        notes.append("⚠️  Elevated blood pressure — consider antihypertensive review.")
+        notes.append("Elevated blood pressure — consider antihypertensive review.")
     if glucose > 200:
-        notes.append("⚠️  High blood glucose — monitor for diabetic complications.")
+        notes.append("High blood glucose — monitor for diabetic complications.")
     if creatinine > 2:
-        notes.append("⚠️  Elevated creatinine — possible renal impairment.")
+        notes.append("Elevated creatinine — possible renal impairment.")
     if bmi > 35:
-        notes.append("⚠️  Obesity class II/III — increased surgical and recovery risk.")
+        notes.append("Obesity class II/III — increased surgical and recovery risk.")
     if hemoglobin < 10:
-        notes.append("⚠️  Low hemoglobin — evaluate for anaemia.")
+        notes.append("Low hemoglobin — evaluate for anaemia.")
     if comorbidities >= 3:
-        notes.append("⚠️  Multiple comorbidities — multidisciplinary care recommended.")
+        notes.append("Multiple comorbidities — multidisciplinary care recommended.")
     if not notes:
-        notes.append("✅  No immediate critical flags detected.")
+        notes.append("✅No immediate critical flags detected.")
 
     clinical_notes = "\n".join(notes)
 
@@ -152,7 +152,7 @@ h1 { color: #2EC4B6; }
 
 with gr.Blocks(css=CSS, title="GenCare – Medical AI Analytics") as demo:
     gr.Markdown("""
-    # 🏥 GenCare – Medical AI Healthcare Predictive Analytics
+    # GenCare – Medical AI Healthcare Predictive Analytics
     **Predict patient recovery outcomes and assess health risk using Random Forest ML models.**
     Enter patient clinical data below and click **Analyse Patient** to get predictions.
     ---
@@ -160,37 +160,37 @@ with gr.Blocks(css=CSS, title="GenCare – Medical AI Analytics") as demo:
 
     with gr.Row():
         with gr.Column(scale=1):
-            gr.Markdown("### 👤 Patient Demographics")
+            gr.Markdown("### Patient Demographics")
             age       = gr.Slider(18, 90, value=45, step=1, label="Age (years)")
             gender    = gr.Radio(GENDER_OPTIONS, value="Male", label="Gender")
             bmi       = gr.Slider(15.0, 50.0, value=26.5, step=0.1, label="BMI")
             condition = gr.Dropdown(CONDITION_OPTIONS, value="Diabetes", label="Primary Condition")
 
         with gr.Column(scale=1):
-            gr.Markdown("### 🩺 Vital Signs")
+            gr.Markdown("### Vital Signs")
             bp          = gr.Slider(70, 200, value=120, step=1, label="Blood Pressure (mmHg)")
             glucose     = gr.Slider(70, 300, value=100, step=1, label="Blood Glucose (mg/dL)")
             cholesterol = gr.Slider(100, 320, value=190, step=1, label="Cholesterol (mg/dL)")
             heart_rate  = gr.Slider(40, 130, value=75, step=1, label="Heart Rate (bpm)")
 
         with gr.Column(scale=1):
-            gr.Markdown("### 🔬 Lab Results & History")
+            gr.Markdown("### Lab Results & History")
             hemoglobin   = gr.Slider(6.0, 20.0, value=13.5, step=0.1, label="Hemoglobin (g/dL)")
             creatinine   = gr.Slider(0.3, 5.0, value=1.0, step=0.1, label="Creatinine (mg/dL)")
             stay_days    = gr.Slider(1, 30, value=5, step=1, label="Hospital Stay (days)")
             comorbidities = gr.Slider(0, 5, value=1, step=1, label="Number of Comorbidities")
             prior_visits  = gr.Slider(0, 20, value=2, step=1, label="Prior Hospital Visits")
 
-    analyse_btn = gr.Button("🔍 Analyse Patient", variant="primary", size="lg")
+    analyse_btn = gr.Button("Analyse Patient", variant="primary", size="lg")
 
     gr.Markdown("---")
-    gr.Markdown("### 📊 Prediction Results")
+    gr.Markdown("### Prediction Results")
 
     with gr.Row():
         recovery_out = gr.Markdown(label="Recovery Outcome")
         risk_out     = gr.Markdown(label="Risk Assessment")
 
-    gr.Markdown("### 🗒️ Clinical Alerts")
+    gr.Markdown("### Clinical Alerts")
     notes_out = gr.Markdown()
 
     gr.Markdown("### 👥 Similar Historical Patients")
