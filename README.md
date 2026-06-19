@@ -189,7 +189,7 @@ Synthetic patient dataset generated to reflect realistic clinical distributions 
 
 ## 👩‍💻 About
 
-Built by **[Your Name]** — AI/ML Developer specializing in Python, data science, and end-to-end ML systems.
+Built by **Sumit Dubey** — AI/ML Developer specializing in Python, data science, and end-to-end ML systems.
 
 🔗 [GitHub](https://github.com/sumitdubey07) • [LinkedIn](https://linkedin.com/in/sumit-dubey-07s)
 
